@@ -1,0 +1,30 @@
+{
+  "name": "@130public/tokens",
+  "version": "0.1.0",
+  "description": "OneThirty Public design tokens and four color themes",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./css": "./dist/tokens.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./src/tokens.json",
+    "./skill": "./dist/skill/SKILL.md"
+  },
+  "files": ["dist", "src/tokens.json"],
+  "sideEffects": ["**/*.css"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean && node ../../scripts/build-token-css.mjs",
+    "prepack": "npm run build 1>&2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/130public/design-system.git",
+    "directory": "packages/tokens"
+  }
+}
